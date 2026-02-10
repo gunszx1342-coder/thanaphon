@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ผลงาน</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;700&family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root { --red: #ff0000; --dark: #050505; --card-bg: #111; }
+        body { background: var(--dark); color: white; font-family: 'Kanit', sans-serif; padding-top: 100px; overflow-x: hidden; }
+        
+        /* บน */
+        .navbar { background: rgba(0,0,0,0.85); border-bottom: 2px solid var(--red); padding: 15px 0; backdrop-filter: blur(10px); }
+        .school-brand { display: flex; align-items: center; text-decoration: none; gap: 10px; }
+        .school-logo { width: 45px; height: 45px; background: white; border-radius: 5px; border: 2px solid var(--red); padding: 2px; }
+        .school-name-link { color: var(--red); text-decoration: none; font-family: 'Orbitron'; font-weight: bold; text-shadow: 0 0 10px var(--red); font-size: 1.1rem; }
+        
+        .nav-link-orig { color: white !important; text-decoration: none; margin-left: 20px; font-size: 0.9rem; font-family: 'Orbitron'; transition: 0.3s; position: relative; }
+        .nav-link-orig:hover { color: var(--red) !important; text-shadow: 0 0 8px var(--red); }
+       /* เส้นวิ่ง */ 
+        .nav-link-orig::after { content: ''; position: absolute; width: 0; height: 2px; background: var(--red); bottom: -5px; left: 0; transition: 0.3s; }
+        .nav-link-orig:hover::after { width: 100%; }
+
+        /* หัวหัวข้อ */
+        .section-header { font-family: 'Orbitron'; border-left: 10px solid var(--red); padding-left: 15px; margin: 50px 0 30px; color: var(--red); text-transform: uppercase; }
+        
+        /* โปรไฟล์ */
+        .profile-frame { background: rgba(255, 0, 0, 0.03); border: 2px solid #333; padding: 30px; position: relative; border-radius: 0 30px 0 30px; }
+        .info-label { color: var(--red); font-family: 'Orbitron'; font-weight: bold; margin-right: 10px; font-size: 0.9rem; }
+
+        /* รางวัล 1 */
+        .work-card { background: var(--card-bg); border: 1px solid #222; border-radius: 15px; overflow: hidden; transition: 0.4s; height: 100%; }
+        .work-card:hover { transform: translateY(-10px); border-color: var(--red); box-shadow: 0 10px 30px rgba(255, 0, 0, 0.2); }
+        .work-img-container { width: 100%; height: 220px; overflow: hidden; border-bottom: 3px solid var(--red); }
+        .work-img-container img { width: 100%; height: 100%; object-fit: cover; }
+        .work-body { padding: 20px; }
+        .work-title { font-family: 'Orbitron'; color: var(--red); font-weight: bold; margin-bottom: 12px; }
+
+        /* รางวัล 2 */
+        .award-row { background: #111; border-left: 5px solid var(--red); margin-bottom: 15px; padding: 15px; display: flex; align-items: center; gap: 20px; transition: 0.3s; }
+        .award-row:hover { background: #1a1a1a; }
+        .award-photo { width: 100px; height: 70px; object-fit: cover; border-radius: 5px; border: 1px solid #444; }
+
+        /* รูประเกะระกะ */
+        .img-scatter { position: absolute; border: 3px solid white; width: 140px; box-shadow: 10px 10px 20px rgba(0,0,0,0.5); z-index: 5; }
+
+        /* ลูกศร */
+        .btn-next-page { 
+            background: var(--red); 
+            color: white; 
+            font-family: 'Orbitron'; 
+            font-weight: bold;
+            clip-path: polygon(10% 0, 100% 0, 90% 100%, 0% 100%); 
+            text-decoration: none; 
+            display: inline-flex;
+            align-items: center;
+            transition: 0.4s; 
+            border: none;
+            cursor: pointer;
+        }
+        .btn-next-page:hover { 
+            transform: scale(1.1) skewX(-2deg); 
+            box-shadow: 0 0 30px var(--red); 
+            color: white; 
+        }
+        .btn-next-page i { 
+            margin-left: 15px;
+            padding-left: 15px;
+            border-left: 2px solid rgba(255,255,255,0.3); 
+            transition: 0.3s; 
+            font-size: 1.2rem;
+        }
+        .btn-next-page:hover i { 
+            transform: translateX(10px); 
+            border-left-color: #fff;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a href="https://www.tupubon.ac.th/?fbclid=IwY2xjawPfJ21leHRuA2FlbQIxMABicmlkETFjaWM0NlR2bHRCSFVRc2F6c3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHhOL2XM1a-Du45LArqBwxbBfJAXncoDJdi3KSStRC8uJRVeONT76eEbR0MyR_aem_vNE9KeYj9FWxjMOp_4VwWg" class="school-brand">
+                <img src="รูปภาพ/ตราพระเกี้ยวประจำโรงเรียนเตรียมอุดมศึกษาพัฒนาการ (2).png" class="school-logo">
+                <span class="school-name-link">โรงเรียนเตรียมอุดมศึกษาพัฒนาการ อุบลราชธานี</span>
+            </a>
+            <div class="ms-auto d-flex align-items-center">
+                <a href="หน้า 1 .HTML" class="nav-link-orig">หน้าหลัก</a>
+                <a href="หน้า 2 .HTML" class="nav-link-orig text-danger fw-bold">ผลงาน</a>
+                <a href="หน้า 3 .HTML" class="nav-link-orig">งานห้องเรียน</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container pb-5">
+        <h2 class="section-header">ข้อมูลส่วนตัว</h2>
+        <div class="row align-items-center mb-5">
+            <div class="col-md-5 position-relative" style="height: 250px;">
+                <img src="รูปภาพ/รูป ME 1.jpeg" class="img-scatter" style="top:10px; left:30px; transform:rotate(-10deg);">
+                <img src="รูปภาพ/นักเรียน 2025.jpg" class="img-scatter" style="top:60px; left:160px; transform:rotate(15deg);">
+
+            </div>
+            <div class="col-md-7">
+                <div class="profile-frame">
+                    <div class="mb-2"><span class="info-label">Name:</span> <span>นาย ธนพล พิลาเลิศ</span><span class="info-label">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Nikname:</span> <span>กันต์ </span></div>
+                    <div class="mb-2"><span class="info-label">Birthday:</span> <span>1 กรกฏาคม 2552 </span><span class="info-label">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Age:</span> <span>16 ปี </div>
+                    <div class="mb-2"><span class="info-label">Education:</span> <span>มัธยมศึกษาปีที่ 4</span><span class="info-label">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;School:</span> <span>โรงเรียนเตรียมอุดมศึกษาพัฒนาการ อุบลราชธานี</div>
+                    <div class="mb-2"><span class="info-label">Line of study:</span> <span>วิศวกรรม เทคโนโลยี Ai</span><span class="info-label">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Student ID number:</span> <span>28771</div>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="section-header">ผลงานที่ได้รับ</h2>
+        <div class="row g-4 mb-5">
+            <div class="col-md-4">
+                <div class="work-card">
+                    <div class="work-img-container"><img src="รูปภาพ/เกียรติบัตรสตาฟ_20251206_112146_0000 (1)-1-19 (1)-1-19-รูปภาพ-0.jpg"></div>
+                    <div class="work-body">
+                        <h4 class="work-title">ได้รับคัดเลือกให้เป็นผู้จัดงานแข่งขันอีสปอร์ต</h4>
+                        <p class="small text-secondary">ได้รับคัดเลือกเป็นผู้จัดการแข่งขัน TUPBON GAME 2025 ในกีฬาสี โรงเรียนเตรียมอุดมศึกษาพัฒนาการ อุบลราชธานี</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="work-card">
+                    <div class="work-img-container"><img src="รูปภาพ/เกียรติบัตร กีฬา.jpg"></div>
+                    <div class="work-body">
+                        <h4 class="work-title">แข่งขันกีฬา จักรยานล้อเดี่ยว</h4>
+                        <p class="small text-secondary">ได้เข้าร่วมการแข่งขันจักรยานล้อเดียวตอนมัธยมศึกษาปีที่ 2 ที่ มหาวิทยาลัย อุบลราชธานี</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="work-card">
+                    <div class="work-img-container"><img src="https://via.placeholder.com/400x250"></div>
+                    <div class="work-body">
+                        <h4 class="work-title">ทดสอบ</h4>
+                        <p class="small text-secondary">ทดสอบ</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="work-card">
+                    <div class="work-img-container"><img src="https://via.placeholder.com/400x250"></div>
+                    <div class="work-body">
+                        <h4 class="work-title">ทดสอบ</h4>
+                        <p class="small text-secondary">ทดสอบ</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="work-card">
+                    <div class="work-img-container"><img src="https://via.placeholder.com/400x250"></div>
+                    <div class="work-body">
+                        <h4 class="work-title">ทดสอบ</h4>
+                        <p class="small text-secondary">ทดสอบ</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="work-card">
+                    <div class="work-img-container"><img src="https://via.placeholder.com/400x250"></div>
+                    <div class="work-body">
+                        <h4 class="work-title">ทดสอบ</h4>
+                        <p class="small text-secondary">ทดสอบ</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="section-header">รางวัลที่ได้รับ</h2>
+        <div class="award-row">
+            <img src="https://via.placeholder.com/150" class="award-photo">
+            <div>
+                <h5 class="mb-1">ทดสอบ</h5>
+                <p class="small text-secondary mb-0">ทดสอบ</p>
+            </div>
+        </div>
+        <div class="award-row">
+            <img src="https://via.placeholder.com/150" class="award-photo">
+            <div>
+                <h5 class="mb-1">ทดสอบ</h5>
+                <p class="small text-secondary mb-0">ทดสอบ</p>
+            </div>
+        </div>
+        <div class="award-row">
+            <img src="https://via.placeholder.com/150" class="award-photo">
+            <div>
+                <h5 class="mb-1">ทดสอบ</h5>
+                <p class="small text-secondary mb-0">ทดสอบ</p>
+            </div>
+        </div>
+
+        <div class="text-center mt-5 mb-5">
+            <hr style="border-color: #333; margin-top: 80px; margin-bottom: 50px; opacity: 0.5;">
+            <p class="text-secondary font-monospace" style="letter-spacing: 2px;"></p>
+            
+            <a href="หน้า 3 .HTML" class="btn-next-page" style="padding: 18px 60px; font-size: 1.2rem;">
+                GO TO THE NEXT <i class="fas fa-angle-double-right"></i>
+            </a>
+        </div>
+    </div>
+
+    <footer class="text-center py-4 text-secondary small" style="opacity: 0.5;">
+        © 2026 แนะนำตัว ผลงาน ฯลฯ
+    </footer>
+</body>
+</html>

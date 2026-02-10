@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>งานในห้องเรียน</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;700&family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root { --red: #ff0000; --dark: #050505; --card-bg: #111; }
+        body { background: var(--dark); color: white; font-family: 'Kanit', sans-serif; padding-top: 100px; overflow-x: hidden; }
+        
+        /* แท็บบน */
+        .navbar { background: rgba(0,0,0,0.9); border-bottom: 2px solid var(--red); padding: 15px 0; backdrop-filter: blur(10px); }
+        .school-brand { display: flex; align-items: center; text-decoration: none; gap: 10px; }
+        .school-logo { width: 45px; height: 45px; background: white; border-radius: 5px; border: 2px solid var(--red); padding: 2px; }
+        .school-name-link { color: var(--red); font-family: 'Orbitron'; font-weight: bold; font-size: 1.1rem; text-shadow: 0 0 10px var(--red); }
+        
+        .nav-link-orig { 
+            color: white !important; 
+            text-decoration: none; 
+            margin-left: 25px; 
+            font-size: 0.85rem; 
+            font-family: 'Orbitron'; 
+            letter-spacing: 1px; 
+            transition: 0.3s; 
+            position: relative;
+        }
+        .nav-link-orig:hover { color: var(--red) !important; text-shadow: 0 0 8px var(--red); }
+        
+        /* เส้นวิ่ง */
+        .nav-link-orig::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: var(--red);
+            bottom: -5px;
+            left: 0;
+            transition: 0.3s;
+        }
+        .nav-link-orig:hover::after { width: 100%; }
+
+        /* ปุ่ม */
+        .btn-gaming { 
+            background: var(--red); 
+            color: white; 
+            font-family: 'Orbitron'; 
+            clip-path: polygon(10% 0, 100% 0, 90% 100%, 0% 100%); 
+            text-decoration: none; 
+            display: inline-block; 
+            transition: 0.3s; 
+            border: none;
+            font-weight: bold;
+        }
+        .btn-gaming:hover { transform: scale(1.1); box-shadow: 0 0 25px var(--red); color: white; }
+
+        .header-title { font-family: 'Orbitron'; color: var(--red); text-shadow: 0 0 15px var(--red); margin: 40px 0; text-align: center; }
+
+        /* ผลงานแนวนอน */
+        .class-work-card { background: var(--card-bg); border: 1px solid #222; border-radius: 10px; overflow: hidden; transition: 0.4s; height: 100%; }
+        .class-work-card:hover { border-color: var(--red); transform: translateY(-5px); box-shadow: 0 5px 20px rgba(255, 0, 0, 0.2); }
+        .work-img-box { width: 100%; height: 180px; overflow: hidden; background: #222; border-bottom: 1px solid #222; }
+        .work-img-box img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; }
+        .work-info { padding: 15px; }
+        .work-name { font-family: 'Orbitron'; font-size: 0.9rem; color: var(--red); margin-bottom: 5px; }
+        .work-desc { font-size: 0.8rem; color: #aaa; margin: 0; line-height: 1.4; }
+
+        /* ผลงานแนวนอน ฝัง */
+        .class-work-card1 {background: var(--card-bg);border: 1px solid #222;border-radius: 10px;transition: 0.4s;overflow: hidden;width: 100%;}
+        .class-work-card1:hover {border-color: var(--red);transform: translateY(-5px);box-shadow: 0 5px 20px rgba(255, 0, 0, 0.2);}
+        .work-img-box1 {width: 100%;height: 180px;background: #2220;border-bottom: 1px solid #222;overflow: hidden;}
+        .work-img-box1 iframe,
+        .work-img-box1 img {width: 100%;height: 180px;border: 0;display: block;}
+        .work-img-box1 img {object-fit: cover;}
+        .work-info1 {padding: 15px;}
+        .work-name1 {font-family: 'Orbitron';font-size: 0.9rem;color: var(--red);margin-bottom: 5px;}
+        .work-desc1 {font-size: 0.8rem;color: #aaa;margin: 0;line-height: 1.4;}
+
+        /* ผลงานแนวตั้ง */
+        .portrait-container { background: var(--card-bg); border-radius: 12px; padding: 10px; border: 1px solid #222; transition: 0.3s; height: 100%; }
+        .portrait-container:hover { border-color: var(--red); transform: scale(1.02); }
+        .portrait-img-card { width: 100%; aspect-ratio: 3 / 4; border-radius: 8px; overflow: hidden; }
+        .portrait-img-card img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* รูประเกะระกะ */
+        .scatter-img { position: absolute; border: 3px solid #fff; box-shadow: 5px 5px 15px rgba(0,0,0,0.5); transition: 0.5s; z-index: 1; filter: grayscale(40%); }
+        .scatter-img:hover { transform: scale(1.1) rotate(0deg) !important; z-index: 10; border-color: var(--red); filter: grayscale(0%); }
+
+        /* รูประเกะระกะ */
+        .bottom-scatter-zone { position: relative; height: 400px; margin-top: 100px; border-top: 1px solid #222; padding-top: 50px; }
+        .img-scatter-bottom { position: absolute; border: 4px solid white; box-shadow: 10px 10px 20px rgba(0,0,0,0.6); transition: 0.3s; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a href="https://www.tupubon.ac.th/?fbclid=IwY2xjawPfJ21leHRuA2FlbQIxMABicmlkETFjaWM0NlR2bHRCSFVRc2F6c3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHhOL2XM1a-Du45LArqBwxbBfJAXncoDJdi3KSStRC8uJRVeONT76eEbR0MyR_aem_vNE9KeYj9FWxjMOp_4VwWg" class="school-brand">
+                <img src="รูปภาพ/ตราพระเกี้ยวประจำโรงเรียนเตรียมอุดมศึกษาพัฒนาการ (2).png" class="school-logo">
+                <span class="school-name-link">โรงเรียนเตรียมอุดมศึกษาพัฒนาการ อุบลราชธานี</span>
+            </a>
+            <div class="ms-auto d-flex">
+                <a href="หน้า 1 .HTML" class="nav-link-orig">หน้าหลัก</a>
+                <a href="หน้า 2 .HTML" class="nav-link-orig">ผลงาน</a>
+                <a href="หน้า 3 .HTML" class="nav-link-orig text-danger fw-bold">งานห้องเรียน</a>
+            </div>
+        </div>
+    </nav>
+
+    <img src="รูปภาพ/03c869d3-6400-4b4d-bc0c-f9f65d888a68.jpg" class="scatter-img d-none d-xl-block" style="top: 25%; left: -30px; transform: rotate(-15deg); width: 110px;">
+    <img src="รูปภาพ/8be3c43e-3232-4c1e-87b6-faa19b427430.jpg" class="scatter-img d-none d-xl-block" style="top: 55%; right: -30px; transform: rotate(12deg); width: 110px;">
+
+    <div class="container">
+        <h1 class="header-title">CLASSROOM ASSIGNMENTS</h1>
+
+        <h3 class="mb-4" style="font-family:'Orbitron'; border-left: 5px solid var(--red); padding-left: 15px;">งานห้องในเรียน</h3>
+        <div class="row g-4 mb-5">
+            <script>
+            for(let i=1; i<=1; i++) {
+                    document.write(`
+                        <div class="col-md-4 col-sm-6">
+                            <div class="class-work-card1">
+                                <div class="work-img-box1"><iframe width="100%s" height="180" seamless frameborder="0" scrolling="no" src="https://docs.google.com/spreadsheets/d/e/2PACX-1vQPN9zyrXheDlQJUTEI9nx0w8o3-Z1zlt8k5ttSBp56Trcm-VZUV2_m3NUeRHQTRlL02LhRrRnjoV5K/pubchart?oid=1396078940&format=interactive"></iframe></div>
+                                <div class="work-info1">
+                                    <h6 class="work-name1">ข้อมูลสารสนเทศ</h6>
+                                    <p class="work-desc1">งานชิ้นนี้เกี่ยวกับข้อมูลสาระสนเทศ ที่ทำใน GOOGLE ซีต และทำเป็นข้อมูลกราฟข้อมูลนักเรียนในระดับชั้น มัธยมศึกษาปีที่1-6 </p>
+                                </div>
+                            </div>
+                        </div>
+                    `);
+                }
+
+                for(let i=1; i<=1; i++) {
+                    document.write(`
+                        <div class="col-md-4 col-sm-6">
+                            <div class="class-work-card1">
+                                <div class="work-img-box1"><iframe width="100%s" height="180" seamless frameborder="0" scrolling="no" src="https://www.canva.com/design/DAG-RlJuhYA/0DpZg59YkHou2wOdV_rYrA/view?embed" allowfullscreen="allowfullscreen" allow="fullscreen"></iframe></div>
+                                <div class="work-info1">
+                                    <h6 class="work-name1">ฟอร์มแบบสอบถาม</h6>
+                                    <p class="work-desc1">งานนี้เกี่ยวการทำแบบสอบถามเรื่องกีฬาสี ความพึ่งพอใจ เพื่อให้มีพื้นฐานในการทำฟอร์ม แบบสอบถาม</p>
+                                </div>
+                            </div>
+                        </div>
+                    `);
+                }
+
+                for(let i=1; i<=1; i++) {
+                    document.write(`
+                        <div class="col-md-4 col-sm-6">
+                            <div class="class-work-card">
+                                <div class="work-img-box"><img src="รูปภาพ/งานสุดท้าย.png"></div>
+                                <div class="work-info">
+                                    <h6 class="work-name">กลุ่มแบบทดสอบ</h6>
+                                    <p class="work-desc">งานนี้ครูให้ทำฟอร์มทดสอบเพื่อนในห้องเพื่อวัดความรู้เพื่อนในห้อง และงานนี้ทำเป้นกลุ่มเพื่อให้ตัวแทนของแต่ละกลุ่มมาทำฟอร์มของเรา</p>
+                                </div>
+                            </div>
+                        </div>
+                    `);
+                }
+
+            </script>    
+        </div>
+
+        <h3 class="mb-4" style="font-family:'Orbitron'; border-left: 5px solid var(--red); padding-left: 15px;">งานห้องในเรียน</h3>
+        <div class="row g-4 mb-5">
+            <script>
+                for(let i=1; i<=1; i++) {
+                    document.write(`
+                        <div class="col-md-4 col-sm-6">
+                            <div class="portrait-container">
+                                <div class="portrait-img-card"><img src="รูปภาพ/ข้อมูลส่วนตัว.png"></div>
+                                <div class="text-center mt-3">
+                                    <h6 class="work-name">เรียงความเรื่องความฝันของฉัน</h6>
+                                    <p class="work-desc">งานแรกในชั้นเรียนที่ครูให้ทำในเรื่องนี้ครูให้เขียนเรียงความ และการย่อหน้าต่างๆในการเขียนเรียงความให้สมบูรณ์ที่สุด</p>
+                                </div>
+                            </div>
+                        </div>
+                    `);
+                };
+
+               for(let i=1; i<=1; i++) {
+                    document.write(`
+                        <div class="col-md-4 col-sm-6">
+                            <div class="portrait-container">
+                                <div class="portrait-img-card"><img src="รูปภาพ/งานแนวตั้ง 1.png"></div>
+                                <div class="text-center mt-3">
+                                    <h6 class="work-name">เรียงความเรื่องความฝันของฉัน</h6>
+                                    <p class="work-desc">งานแรกในชั้นเรียนที่ครูให้ทำในเรื่องนี้ครูให้เขียนเรียงความ และการย่อหน้าต่างๆในการเขียนเรียงความให้สมบูรณ์ที่สุด</p>
+                                </div>
+                            </div>
+                        </div>
+                    `);
+                };
+
+                 for(let i=1; i<=1; i++) {
+                    document.write(`
+                        <div class="col-md-4 col-sm-6">
+                            <div class="portrait-container">
+                                <div class="portrait-img-card"><img src="รูปภาพ/งานแนวตั้ง 2.png"></div>
+                                <div class="text-center mt-3">
+                                    <h6 class="work-name">ตั้งค่าพื้นฐาน คัดลอก</h6>
+                                    <p class="work-desc">งานนี้เป็นการสอนการคัดลอกพื้นฐานใน GOOGLE ซ๊ต เพื่อให้ได้พื้นฐาน</p>
+                                </div>
+                            </div>
+                        </div>
+                    `);
+                };
+
+                  for(let i=1; i<=1; i++) {
+                    document.write(`
+                        <div class="col-md-4 col-sm-6">
+                            <div class="portrait-container">
+                                <div class="portrait-img-card"><img src="รูปภาพ/งานแนวตั้ง 3.png"></div>
+                                <div class="text-center mt-3">
+                                    <h6 class="work-name">ออกแบบและสูตรพื้นฐาน</h6>
+                                    <p class="work-desc">งานนี้ครูให้ทำงานใบเสร็จที่ใช้ในบริษัทได้และใส่สูตรพื้นฐานเบื้องต้น และการใช้สูตรต่างๆที่ไม่เคยรู้มาก่อนทำให้ไปพัฒนาต่อในครั้งอื่นได้"</p>
+                                </div>
+                            </div>
+                        </div>
+                    `);
+                };
+
+                for(let i=1; i<=1; i++) {
+                    document.write(`
+                        <div class="col-md-4 col-sm-6">
+                            <div class="portrait-container">
+                                <div class="portrait-img-card"><iframe src="https://docs.google.com/forms/d/e/1FAIpQLSdjX_zW-0X1W5AIJxiLAEfTSnhV6bnIPTo0VfdDQEjaLTfWyA/viewform?embedded=true" width="100%" height="100%" frameborder="0" marginheight="0" marginwidth="0">กำลังโหลด…</iframe></div>
+                                <div class="text-center mt-3">
+                                    <h6 class="work-name">แบบสอบถามความพึ่งพอใจ เรื่อง กีฬาสี</h6>
+                                    <p class="work-desc">งานนี้เป็นงานก่อนที่จะทำเรื่องแบบทดสอบ เพราะการใช้พื้นฐานให้เป็นเป็นเรื่องที่ดีทำให้การทำ Google Forms ในใบงานภัดไป</p>
+                                </div>
+                            </div>
+                        </div>
+                    `);
+                };
+
+                for(let i=1; i<=1; i++) {
+                    document.write(`
+                        <div class="col-md-4 col-sm-6">
+                            <div class="portrait-container">
+                                <div class="portrait-img-card"><iframe src="https://docs.google.com/forms/d/e/1FAIpQLScsd-vThnXTgLJxDlvVMpPNft_IqjaFAQukbgJ2Y5mbZRU0rg/viewform?embedded=true" width="100%" height="100%" frameborder="0" marginheight="0" marginwidth="0">กำลังโหลด…</iframe></div>
+                                <div class="text-center mt-3">
+                                    <h6 class="work-name">แบบทดสอบความรู้ทั่วไป</h6>
+                                    <p class="work-desc">งานนี้เป็นงานที่ต่อจากงานที่แล้ว ทำเพื่อส่งไปวัดความรู้ทั่วไปของตัวแทนห้อง และทำให้เรียนรู้ในการทำฟอร์มมากขึ้นในการทำ Google Forms</p>
+                                </div>
+                            </div>
+                        </div>
+                    `);
+                };
+
+                for(let i=1; i<=1; i++) {
+                    document.write(`
+                        <div class="col-md-4 col-sm-6">
+                            <div class="portrait-container">
+                                <div class="portrait-img-card"><iframe src="ttps://docs.google.com/forms/d/e/1FAIpQLScsd-vThnXTgLJxDlvVMpPNft_IqjaFAQukbgJ2Y5mbZRU0rg/viewform?embedded=true" width="100%" height="100%" frameborder="0" marginheight="0" marginwidth="0">กำลังโหลด…</iframe></div>
+                                <div class="text-center mt-3">
+                                    <h6 class="work-name">กลุ่มแบบทดสอบ</h6>
+                                    <p class="work-desc">งานนี้ครูให้ทำฟอร์มทดสอบเพื่อนในห้องเพื่อวัดความรู้เพื่อนในห้อง และงานนี้ทำเป้นกลุ่มเพื่อให้ตัวแทนของแต่ละกลุ่มมาทำฟอร์มของเรา</p>
+                                </div>
+                            </div>
+                        </div>
+                    `);
+                };
+
+                for(let i=1; i<=1; i++) {
+                    document.write(`
+                        <div class="col-md-4 col-sm-6">
+                            <div portrait-container">
+                            <div class="portrait-img-card"><div style="position: relative; width: 100%; height: 100%; overflow: hidden;">
+        <blockquote
+          class="tiktok-embed"
+          cite="https://www.tiktok.com/@sp.guns/video/7582989964904910098"
+          data-video-id="7582989964904910098"
+          style="
+            position: absolute;
+            top: -4px;
+            left: 0;
+            width: 100%;
+            min-width: 100%;
+            max-width: 100%;
+            margin: 0;">
+          <section>
+            <a target="_blank" title="@sp.guns" href="https://www.tiktok.com/@sp.guns?refer=embed">@sp.guns</a>
+            พวกเราเตรียมพัฒฯ @keen.s_
+            <a target="_blank" href="https://www.tiktok.com/tag/gm%E0%B8%84%E0%B8%B5%E0%B8%99?refer=embed">#gmคีน</a>
+            <a target="_blank" href="https://www.tiktok.com/tag/%E0%B8%A3%E0%B8%A7%E0%B8%A1%E0%B8%97%E0%B8%B1%E0%B8%A7%E0%B8%A3%E0%B9%8C%E0%B9%82%E0%B8%94%E0%B8%94%E0%B8%A3%E0%B9%88%E0%B8%A1?refer=embed">#รวมทัวร์โดดร่ม</a>
+            <a target="_blank" href="https://www.tiktok.com/tag/freefireth?refer=embed">#FreeFireTH</a>
+            <a target="_blank" href="https://www.tiktok.com/tag/%E0%B9%80%E0%B8%95%E0%B8%A3%E0%B8%B5%E0%B8%A2%E0%B8%A1%E0%B8%9E%E0%B8%B1%E0%B8%92%E0%B8%99%E0%B9%8C%E0%B8%AD%E0%B8%B8%E0%B8%9A%E0%B8%A5?refer=embed">#เตรียมพัฒน์อุบล</a>
+            <a target="_blank" href="https://www.tiktok.com/tag/ffcth?refer=embed">#FFCTH</a>
+            <a target="_blank" href="https://www.tiktok.com/music/เสียงต้นฉบับ-ＳＰ┇ＧＵＮＳ〤-7582990009939020545?refer=embed">
+              ♬ เสียงต้นฉบับ - ＳＰ┇ＧＵＮＳ〤
+            </a>
+          </section>
+        </blockquote>
+      </div>
+    </div>
+
+                            <div class="text-center mt-3">
+                                <h6 class="work-name">แบบทดสอบความรู้ทั่วไป</h6>
+                                <p class="work-desc">งานนี้เป็นงานที่ทำส่งเพื่อวัดความรู้ทั่วไปของตัวแทนห้องและทำให้เรียนรู้ในการทำฟอร์มมากขึ้นในการทำฟอร์ม</p>
+                            </div>
+                        </div>
+                    </div>
+                `);
+            };
+
+           
+            </script>
+        </div>
+
+        <div class="bottom-scatter-zone">
+            <h4 class="text-center text-secondary mb-5" style="font-family:'Orbitron'; opacity: 0.3;">MEMORIES</h4>
+            <img src="รูปภาพ/c37519d4-8939-4cc6-98f3-45ff2e5e8645.jpg" class="img-scatter-bottom" style="left: 5%; bottom: 80px; transform: rotate(-15deg); width: 200px; z-index:1;">
+            <img src="รูปภาพ/E-SPORT.jpg" class="img-scatter-bottom" style="left: 22%; bottom: 40px; transform: rotate(10deg); width: 200px; z-index:3;">
+            <img src="รูปภาพ/รับเกียรติบัตร.jpg" class="img-scatter-bottom" style="left: 45%; bottom: 100px; transform: rotate(-5deg); width: 190px; z-index:2;">
+            <img src="รูปภาพ/อังเปา.jpg" class="img-scatter-bottom" style="left: 68%; bottom: 50px; transform: rotate(15deg); width: 210px; z-index:4;">
+            <img src="รูปภาพ/โดรน.jpg" class="img-scatter-bottom" style="right: -4%; bottom: 90px; transform: rotate(-10deg); width: 220px; z-index:1;">
+        </div>
+
+        <div class="text-center mt-5 mb-5">
+            <hr style="border-color: #333; margin-top: 80px; margin-bottom: 50px; opacity: 0.5;">
+            <p class="text-secondary font-monospace" style="letter-spacing: 2px;"></p>
+            <a href="หน้า 1 .HTML" class="btn-gaming" style="padding: 18px 60px; font-size: 1.2rem;">
+                BACK TO HOME <i class="fas fa-home ms-2"></i>
+            </a>
+        </div>
+    </div>
+
+    <footer class="text-center py-5 text-secondary small">© 2026 แนะนำตัว ผลงาน ฯลฯ</footer>
+    <script async src="https://www.tiktok.com/embed.js"></script>
+</body>
+</html>

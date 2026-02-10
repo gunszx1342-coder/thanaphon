@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>หน้าหลัก</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;700&family=Orbitron:wght@400;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root { --red: #ff0000; --dark: #050505; }
+        body { background: var(--dark); color: white; font-family: 'Kanit', sans-serif; overflow: hidden; }
+        
+        /* แท็บบน */
+        .navbar { background: rgba(0,0,0,0.9); border-bottom: 2px solid var(--red); padding: 15px 0; backdrop-filter: blur(10px); }
+        .school-brand { display: flex; align-items: center; text-decoration: none; }
+        .school-logo { width: 45px; height: 45px; background: white; border: 2px solid var(--red); padding: 2px; border-radius: 5px; }
+        .school-name-link { color: var(--red); font-family: 'Orbitron'; font-weight: bold; font-size: 1.1rem; text-shadow: 0 0 10px var(--red); margin-left: 10px; }
+        
+        .nav-link-orig { 
+            color: white !important; 
+            text-decoration: none; 
+            margin-left: 25px; 
+            font-size: 0.85rem; 
+            font-family: 'Orbitron'; 
+            letter-spacing: 1px; 
+            transition: 0.3s; 
+            position: relative;
+        }
+        /* เส้นวิ่ง */
+        .nav-link-orig:hover { color: var(--red) !important; text-shadow: 0 0 8px var(--red); }
+        .nav-link-orig::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: var(--red);
+            bottom: -5px;
+            left: 0;
+            transition: 0.3s;
+        }
+        .nav-link-orig:hover::after { width: 100%; }
+
+        /* อเนมิชัน */
+        .hero-wrapper { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+        .profile-container { position: relative; width: 300px; height: 300px; margin-bottom: 20px; }
+        .profile-img { 
+            width: 100%; height: 100%; object-fit: cover; border: 6px solid var(--red); 
+            animation: morph 8s ease-in-out infinite alternate, float 4s ease-in-out infinite;
+            box-shadow: 0 0 50px rgba(255,0,0,0.4);
+        }
+        @keyframes morph {
+            0% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+            50% { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; }
+            100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+        }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+
+        /* ข้อความ */
+        .system-status {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.8rem;
+            color: var(--red);
+            letter-spacing: 4px;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            opacity: 0.8;
+            animation: blink 1.5s infinite;
+        }
+        .system-status::before, .system-status::after {
+            content: ""; width: 40px; height: 1px; background: var(--red); display: inline-block;
+        }
+        @keyframes blink { 0%, 100% { opacity: 0.8; } 50% { opacity: 0.3; } }
+
+        .main-title { font-family: 'Orbitron'; font-size: clamp(2.5rem, 8vw, 4.5rem); font-weight: 900; text-shadow: 3px 3px 0px var(--red); margin: 10px 0; }
+        .sub-title-main { font-size: 1.2rem; color: #eee; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 25px; font-weight: 300; }
+
+        /* ปุ่ม */
+        .btn-gaming { 
+            background: var(--red); 
+            color: white; 
+            padding: 18px 50px; 
+            font-family: 'Orbitron'; 
+            font-weight: bold;
+            font-size: 1.1rem;
+            letter-spacing: 2px;
+            clip-path: polygon(15% 0%, 100% 0%, 85% 100%, 0% 100%); 
+            text-decoration: none; 
+            display: inline-flex;
+            align-items: center;
+            transition: 0.4s; 
+            border: none;
+            position: relative;
+            box-shadow: 0 0 15px rgba(255, 0, 0, 0.3);
+        }
+
+        .btn-gaming:hover { 
+            transform: scale(1.1) skewX(-2deg); 
+            box-shadow: 0 0 35px var(--red); 
+            color: white; 
+            letter-spacing: 4px;
+        }
+
+        /* ลูกศร */
+        .btn-gaming i { 
+            margin-left: 15px;
+            padding-left: 15px;
+            border-left: 2px solid rgba(255,255,255,0.3); 
+            transition: 0.3s; 
+            font-size: 1.2rem;
+        }
+
+        .btn-gaming:hover i { 
+            transform: translateX(10px); 
+            border-left-color: #fff;
+        }
+
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a href="https://www.tupubon.ac.th/?fbclid=IwY2xjawPfJ21leHRuA2FlbQIxMABicmlkETFjaWM0NlR2bHRCSFVRc2F6c3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHhOL2XM1a-Du45LArqBwxbBfJAXncoDJdi3KSStRC8uJRVeONT76eEbR0MyR_aem_vNE9KeYj9FWxjMOp_4VwWg" class="school-brand">
+                <img src="รูปภาพ/ตราพระเกี้ยวประจำโรงเรียนเตรียมอุดมศึกษาพัฒนาการ (2).png" class="school-logo">
+                <span class="school-name-link">โรงเรียนเตรียมอุดมศึกษาพัฒนาการ อุบลราชธานี</span>
+            </a>
+            <div class="ms-auto d-flex">
+                <a href="หน้า 1 .HTML" class="nav-link-orig text-danger fw-bold">หน้าหลัก</a>
+                <a href="หน้า 2 .HTML" class="nav-link-orig">ผลงาน</a>
+                <a href="หน้า 3 .HTML" class="nav-link-orig">งานห้องเรียน</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="hero-wrapper container">
+        <div class="profile-container">
+            <img src="รูปภาพ/รูป ME 1.jpeg" class="profile-img">
+        </div>
+        
+        <div class="system-status">
+            MY PORTFOLIO
+        </div>
+        <h1 class="main-title">WELCOME TO MY WEBSITE</h1>
+        
+        <div class="sub-title-main">
+            สวัสดีครับนี้คือ <span style="color: var(--red); font-weight: bold;">WEBSITE</span> ของผมในกาารแนะนำผลงานรางวัลและงานในชั้นเรียนของผม
+        </div>
+
+        <a href="หน้า 2 .HTML" class="btn-gaming">
+            GO TO THE NEXT <i class="fas fa-angle-double-right"></i>
+        </a>
+        
+        <p class="mt-4 small text-secondary font-monospace" style="font-size: 0.65rem; opacity: 0.4; letter-spacing: 1px;">
+           © 2026 แนะนำตัว ผลงาน ฯลฯ
+        </p>
+    </div>
+
+</body>
+</html>
